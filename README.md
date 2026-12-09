@@ -78,6 +78,7 @@ Veritabanında 13 temel tablo bulunmaktadır:
 Akademik360 veritabanının tablolarını, alanlarını ve aralarındaki ilişkileri gösteren EER diyagramı:
 
 ![Akademik360 EER Diyagramı](docs/akademik360_eer.png)
+
 ## Güvenlik
 
 - Parolalar hashlenerek saklanmaktadır.
