@@ -73,6 +73,11 @@ Veritabanında 13 temel tablo bulunmaktadır:
 - Kullanıcı rolleri ve yetkilendirme çalışmaları
 - E-posta bilgilerinin maskelenmesini sağlayan görünüm
 
+### EER Diyagramı
+
+Akademik360 veritabanının tablolarını, alanlarını ve aralarındaki ilişkileri gösteren EER diyagramı:
+
+![Akademik360 EER Diyagramı](docs/akademik360_eer.png)
 ## Güvenlik
 
 - Parolalar hashlenerek saklanmaktadır.
@@ -111,7 +116,9 @@ pip install -r requirements.txt
 
 ### 4. MySQL veritabanını oluşturun
 
-MySQL Workbench üzerinden `akademik360.sql` dosyasını çalıştırarak veritabanı yapısını oluşturun.
+MySQL Workbench üzerinden `akademik360.sql` dosyasını çalıştırarak veritabanı şemasını oluşturun.
+
+**Not:** SQL dosyası tablo, ilişki, VIEW, Stored Procedure, Function ve Trigger yapılarını içerir. Örnek kullanıcı ve demo verileri ayrıca eklenmelidir.
 
 ### 5. Ortam değişkenlerini yapılandırın
 
@@ -136,7 +143,11 @@ Akademik360/
 ├── config.py
 ├── requirements.txt
 ├── .gitignore
+├── README.md
 ├── akademik360.sql
+│
+├── docs/
+│   └── akademik360_eer.png
 │
 ├── static/
 │   ├── css/
