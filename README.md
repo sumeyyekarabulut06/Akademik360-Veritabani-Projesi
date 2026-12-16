@@ -18,7 +18,6 @@ Proje kapsamında öğrenci, akademisyen ve yönetici rollerine göre farklı i�
 ## Kullanıcı Rolleri
 
 ### Öğrenci
-
 - Kişisel akademik bilgilerini görüntüleme
 - Ders kayıt işlemlerini gerçekleştirme
 - Kayıtlı derslerini görüntüleme ve iptal etme
@@ -27,14 +26,12 @@ Proje kapsamında öğrenci, akademisyen ve yönetici rollerine göre farklı i�
 - GANO ve akademik istatistiklerini görüntüleme
 
 ### Akademisyen
-
 - Kendisine atanmış dersleri görüntüleme
 - Derslerine kayıtlı öğrencileri görüntüleme
 - Sınav notu girme ve güncelleme
 - Ders ve öğrenci bilgilerini takip etme
 
 ### Yönetici
-
 - Kullanıcı oluşturma ve hesap durumlarını yönetme
 - Öğrenci ve akademisyen profillerini yönetme
 - Ders ve ders açılışlarını yönetme
@@ -45,7 +42,7 @@ Proje kapsamında öğrenci, akademisyen ve yönetici rollerine göre farklı i�
 
 Projenin veritabanı MySQL 8.0 kullanılarak tasarlanmıştır.
 
-Veritabanında toplam 13 temel tablo bulunmaktadır:
+Veritabanında toplam **13 temel tablo** bulunmaktadır:
 
 1. Roller
 2. Kullanicilar
@@ -61,7 +58,7 @@ Veritabanında toplam 13 temel tablo bulunmaktadır:
 12. Notlar
 13. Devamsizliklar
 
-### Gerçekleştirilen Veritabanı Çalışmaları
+## Gerçekleştirilen Veritabanı Çalışmaları
 
 - İlişkisel veritabanı ve EER model tasarımı
 - Primary Key ve Foreign Key kullanımı
@@ -76,7 +73,7 @@ Veritabanında toplam 13 temel tablo bulunmaktadır:
 - Kullanıcı rolleri ve yetkilendirme çalışmaları
 - E-posta bilgilerinin maskelenmesini sağlayan görünüm
 
-### Normalizasyon ve Veri Bütünlüğü
+## Normalizasyon ve Veri Bütünlüğü
 
 Veritabanı tasarımında veri tekrarını azaltmak, tutarlılığı sağlamak ve ilişkisel yapıyı korumak amacıyla normalizasyon ilkeleri dikkate alınmıştır.
 
@@ -87,9 +84,11 @@ Veritabanı tasarımında veri tekrarını azaltmak, tutarlılığı sağlamak v
 - Alanların geçerli değer aralıklarında kalması için CHECK kısıtlamaları uygulanmıştır.
 - İlişkisel veri bütünlüğünü korumak amacıyla Foreign Key kısıtlamalarından yararlanılmıştır.
 
+Veritabanı tasarımında birinci, ikinci ve üçüncü normal form ilkeleri dikkate alınarak veri tekrarının azaltılması ve veri tutarlılığının korunması hedeflenmiştir. Tabloların birbirinden ayrıştırılması ve ilişkilerin anahtarlar üzerinden kurulması bu yaklaşımın temelini oluşturmaktadır.
+
 Veritabanında PRIMARY KEY, FOREIGN KEY, UNIQUE, NOT NULL ve CHECK olmak üzere farklı türlerde bütünlük kısıtlamaları kullanılmaktadır.
 
-### CHECK Constraint Örnekleri
+## CHECK Constraint Örnekleri
 
 Veri bütünlüğünü sağlamak amacıyla toplam 8 adet CHECK constraint tanımlanmıştır:
 
@@ -102,7 +101,7 @@ Veri bütünlüğünü sağlamak amacıyla toplam 8 adet CHECK constraint tanım
 - Dönem başlangıç ve bitiş tarihlerinin tutarlı olması
 - Sınav etki oranının geçerli aralıkta olması
 
-### Trigger Yapıları
+## Trigger Yapıları
 
 Veri bütünlüğünü ve iş kurallarını korumak amacıyla 4 adet trigger kullanılmıştır:
 
@@ -113,14 +112,14 @@ Veri bütünlüğünü ve iş kurallarını korumak amacıyla 4 adet trigger kul
 
 Bu trigger yapıları, öğrencinin aynı dersin farklı şubelerine kayıt olmasını önleme ve notların ilgili ders açılışıyla uyumunu kontrol etme gibi işlemleri desteklemektedir.
 
-### Stored Procedure, View ve Function Yapıları
+## Stored Procedure, View ve Function Yapıları
 
-**Stored Procedure**
+### Stored Procedure
 
 - `sp_BolumBasariRaporu`
 - `sp_OgrenciDonemDersleri`
 
-**View**
+### View
 
 - `vw_akademisyendersleri`
 - `vw_bolumogrenciistatistik`
@@ -129,32 +128,30 @@ Bu trigger yapıları, öğrencinin aynı dersin farklı şubelerine kayıt olma
 - `vw_ogrencidevamsizlik`
 - `vw_ogrencigizlibilgiler`
 
-**User Defined Function**
+### User Defined Function
 
 - `fn_BasariDurumu`
 - `fn_HarfNotu`
 
 Bu yapılar sayesinde akademik raporlama, öğrenci bilgilerinin görüntülenmesi, başarı durumlarının hesaplanması ve dönem bazlı ders bilgilerinin elde edilmesi sağlanmaktadır.
 
-### Sorgu Performansı ve Optimizasyon
+## Sorgu Performansı ve Optimizasyon
 
 Veritabanında sorgu performansını iyileştirmek amacıyla aşağıdaki stratejiler uygulanmıştır:
 
 - Sık kullanılan sorgu alanlarında indeksler oluşturulmuştur.
 - Foreign Key alanları ve benzersiz olması gereken alanlar için uygun indekslerden yararlanılmıştır.
 - Öğrenci ve ders kayıtları arasındaki sorguları desteklemek amacıyla bileşik UNIQUE indeks kullanılmıştır.
-- `EXPLAIN` komutuyla sorguların yürütme planları incelenmiştir.
+- EXPLAIN komutuyla sorguların yürütme planları incelenmiştir.
 - Sorguların indekslerden yararlanıp yararlanmadığı ve tahmini satır tarama miktarları kontrol edilmiştir.
 
-Örnek olarak `DersKayitlari` tablosunda `OgrenciID` alanı üzerinden gerçekleştirilen sorguda `uq_ogrenci_dersacilis` indeksi kullanılmaktadır.
+Örnek olarak DersKayitlari tablosunda OgrenciID alanı üzerinden gerçekleştirilen sorguda `uq_ogrenci_dersacilis` indeksi kullanılmaktadır.
 
-### EER Diyagramı
+## EER Diyagramı
 
-Akademik360 veritabanının tablolarını, alanlarını ve aralarındaki ilişkileri gösteren EER diyagramı:
+Akademik360 veritabanının tablolarını, alanlarını ve aralarındaki ilişkileri gösteren EER diyagramı aşağıda sunulmuştur.
 
-[Akademik360 EER Diyagramı](https://github.com/sumeyyekarabulut06/Akademik360-Veritabani-Projesi/blob/main/docs/akademik360_eer.png)
-
-[Orijinal EER Görseli](https://github.com/sumeyyekarabulut06/Akademik360-Veritabani-Projesi/raw/main/docs/akademik360_eer.png)
+![Akademik360 EER Diyagramı](docs/akademik360_eer.png)
 
 ## Güvenlik ve Yetkilendirme
 
@@ -170,15 +167,21 @@ Uygulama ve veritabanı seviyesinde güvenlik önlemleri uygulanmıştır.
 
 ### Veritabanı Yetkilendirme ve Maskeleme
 
-Veritabanı seviyesinde öğrenci, akademisyen ve yönetici kullanıcıları için ayrı MySQL hesapları ve yetkilendirme çalışmaları gerçekleştirilmiştir.
+Uygulama seviyesinde öğrenci, akademisyen ve yönetici rolleri için rol tabanlı erişim kontrolü uygulanmıştır.
 
-- Öğrenci hesabı, kendisine uygun görüntüleme yetkileriyle sınırlandırılmıştır.
-- Akademisyen hesabına akademik işlemleri için gerekli görüntüleme yetkileri verilmiştir.
-- Yönetici hesabına yönetim işlemleri için gerekli veritabanı yetkileri tanımlanmıştır.
-- Hassas öğrenci bilgilerinin doğrudan görüntülenmesini önlemek amacıyla `vw_ogrencigizlibilgiler` görünümü oluşturulmuştur.
-- E-posta adresleri bu görünüm üzerinden kısmen maskelenerek gösterilmektedir.
+Veritabanı seviyesinde Flask uygulamasının kullandığı `akademik360_app` servis hesabına gerekli izinler verilmiştir:
 
-Flask uygulaması veritabanına `akademik360_app` servis hesabı üzerinden bağlanmaktadır. Uygulamadaki öğrenci, akademisyen ve yönetici erişimleri ayrıca Flask oturumları ve rol tabanlı erişim kontrolleriyle yönetilmektedir.
+- SELECT
+- INSERT
+- UPDATE
+- DELETE
+- EXECUTE
+
+Bu hesap, `akademik360` veritabanı üzerinde uygulamanın ihtiyaç duyduğu işlemlerle sınırlandırılmıştır.
+
+Hassas öğrenci bilgilerinin doğrudan görüntülenmesini önlemek amacıyla `vw_ogrencigizlibilgiler` görünümü oluşturulmuştur. E-posta adresleri bu görünüm üzerinden kısmen maskelenerek gösterilmektedir.
+
+Uygulamadaki öğrenci, akademisyen ve yönetici erişimleri ayrıca Flask oturumları ve rol tabanlı erişim kontrolleriyle yönetilmektedir.
 
 ## Kurulum
 
@@ -197,7 +200,7 @@ python -m venv venv
 
 **Windows CMD:**
 
-```cmd
+```bash
 venv\Scripts\activate.bat
 ```
 
@@ -227,7 +230,7 @@ SQL dosyası aşağıdaki yapıları içerir:
 - User Defined Function yapıları
 - Trigger yapıları
 
-**Not:** SQL dosyası veritabanı yapısını ve programlanabilir nesneleri içerir. Örnek kullanıcı ve demo verileri ayrıca eklenmelidir.
+**Not:** SQL dosyası veritabanı yapısını ve programlanabilir nesneleri içerir. Örnek kullanıcı ve demo verileri ayrıca oluşturulmalıdır.
 
 ### 5. Ortam Değişkenlerini Yapılandırın
 
@@ -252,9 +255,9 @@ Bu değerler örnektir. Kendi MySQL kullanıcı bilgilerinizi ve güvenli bir SE
 
 Uygulamanın veritabanına bağlanabilmesi için `config.py` dosyasında belirtilen ortam değişkenleriyle uyumlu bir MySQL servis hesabı oluşturulmalıdır.
 
-Ayrıca öğrenci, akademisyen ve yönetici hesaplarına yönelik veritabanı yetkilendirme işlemleri MySQL Workbench üzerinden yapılandırılmalıdır.
+`akademik360_app` servis hesabına uygulamanın çalışması için gerekli veritabanı izinleri verilmelidir.
 
-Bu hesapların parolaları ve gizli bilgileri kaynak koduna eklenmemelidir.
+Uygulamadaki öğrenci, akademisyen ve yönetici yetkileri Flask oturumları ve rol tabanlı erişim kontrolü aracılığıyla yönetilmektedir.
 
 ### 7. Uygulamayı Çalıştırın
 
@@ -264,7 +267,9 @@ python app.py
 
 Uygulamaya tarayıcı üzerinden aşağıdaki yerel adresle erişebilirsiniz:
 
-`http://127.0.0.1:5000`
+```text
+http://127.0.0.1:5000
+```
 
 ## Proje Yapısı
 
